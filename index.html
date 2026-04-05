@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anushree Vishnoi — Data & Media Analytics Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-muted: #5a5a5a;
+    --ink-faint: #9a9a9a;
+    --surface: #fafaf8;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.15);
+    --accent: #c17c30;
+    --accent-light: #f5ede0;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --coral: #993c1d;
+    --coral-light: #faece7;
+    --purple: #534ab7;
+    --purple-light: #eeedfe;
+    --blue: #185fa5;
+    --blue-light: #e6f1fb;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; letter-spacing: 0.03em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    max-width: 900px; margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+  }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; color: var(--ink); margin-bottom: 1.25rem; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 16px; color: var(--ink-muted); max-width: 480px; line-height: 1.7; margin-bottom: 1.75rem; }
+  .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.2s; border: 0.5px solid; }
+  .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn-primary:hover { background: #333; }
+  .btn-outline { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+  .btn-outline:hover { background: var(--card); }
+  .avatar-wrap { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent-light); flex-shrink: 0; }
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ACHIEVEMENTS STRIP */
+  .achievements { background: var(--ink); color: #fff; padding: 2.5rem 2rem; }
+  .achievements-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; }
+  .ach-item { text-align: center; }
+  .ach-num { font-family: 'DM Serif Display', serif; font-size: 2.4rem; color: #e8a84c; line-height: 1; margin-bottom: 0.4rem; }
+  .ach-label { font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* SECTION COMMON */
+  section { padding: 4rem 2rem; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 2rem; color: var(--ink); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-card { background: var(--card); border: 0.5px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+  .skill-card-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; font-size: 16px; }
+  .skill-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 0.5rem; color: var(--ink); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500; }
+
+  /* TIMELINE */
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .tl-item { position: relative; padding-left: 44px; margin-bottom: 2.5rem; }
+  .tl-dot { position: absolute; left: 8px; top: 4px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+  .tl-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .tl-role { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .tl-company { color: var(--accent); font-size: 13px; font-weight: 500; }
+  .tl-date { font-size: 12px; color: var(--ink-faint); white-space: nowrap; margin-top: 3px; }
+  .tl-bullets { margin-top: 0.6rem; padding-left: 1rem; }
+  .tl-bullets li { font-size: 13px; color: var(--ink-muted); line-height: 1.65; margin-bottom: 3px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .project-card { background: var(--card); border: 0.5px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; transition: border-color 0.2s, box-shadow 0.2s; }
+  .project-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(193,124,48,0.08); }
+  .project-tech { display: flex; gap: 6px; flex-wrap: wrap; }
+  .project-card h3 { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .project-card p { font-size: 13px; color: var(--ink-muted); line-height: 1.6; flex: 1; }
+  .project-link { font-size: 12px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .project-link:hover { text-decoration: underline; }
+
+  /* CERTIFICATIONS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .cert-item { background: var(--card); border: 0.5px solid var(--border); border-radius: 8px; padding: 1rem; display: flex; align-items: center; gap: 12px; }
+  .cert-icon { width: 34px; height: 34px; border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .cert-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .cert-org { font-size: 11px; color: var(--ink-faint); }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .edu-card { background: var(--card); border: 0.5px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+  .edu-degree { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .edu-field { font-size: 12px; color: var(--accent); margin-bottom: 4px; font-weight: 500; }
+  .edu-uni { font-size: 12px; color: var(--ink-muted); }
+  .edu-year { font-size: 11px; color: var(--ink-faint); margin-top: 6px; }
+
+  /* CONTACT */
+  .contact-section { background: var(--ink); color: #fff; }
+  .contact-inner { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+  .contact-title { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .contact-title em { font-style: italic; color: #e8a84c; }
+  .contact-sub { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 400px; }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; }
+  .contact-link { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .contact-link:hover { color: #e8a84c; }
+  .contact-link-icon { width: 28px; height: 28px; background: rgba(255,255,255,0.08); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+
+  footer { text-align: center; padding: 1.5rem; font-size: 12px; color: var(--ink-faint); border-top: 0.5px solid var(--border); }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .avatar-wrap { display: none; }
+    .contact-inner { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Anushree Vishnoi</a>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <p class="hero-eyebrow">Data &amp; Media Analytics Professional</p>
+    <h1>Turning <em>data</em><br>into decisions<br>that drive growth.</h1>
+    <p class="hero-sub">13+ years at the intersection of media, advertising, and analytics — from India's largest streaming platforms to FTSE 100 companies. MSc in Data Science &amp; AI from Queen Mary University of London.</p>
+    <div class="hero-links">
+      <a href="https://github.com/anushree25forpython" class="btn btn-primary" target="_blank">GitHub Projects ↗</a>
+      <a href="mailto:vishnoi.anushree@gmail.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="avatar-wrap">
+    <img src="https://assets.datacamp.com/users/avatars/011/612/030/medium/1695329151389.jpeg?1775031157" alt="Anushree Vishnoi" />
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS STRIP -->
+<div class="achievements">
+  <div class="achievements-inner">
+    <div class="ach-item"><div class="ach-num">13+</div><div class="ach-label">Years in Media &amp; Data</div></div>
+    <div class="ach-item"><div class="ach-num">2–3%</div><div class="ach-label">CTR Lift Delivered</div></div>
+    <div class="ach-item"><div class="ach-num">116%</div><div class="ach-label">Client Renewal Rate</div></div>
+    <div class="ach-item"><div class="ach-num">10–15%</div><div class="ach-label">Spend Efficiency Gains</div></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--surface);">
+  <div class="section-inner">
+    <p class="section-tag">Technical Arsenal</p>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-icon" style="background:#e1f5ee;">📊</div>
+        <h4>Data &amp; BI</h4>
+        <div class="skill-tags">
+          <span class="tag" style="background:#e1f5ee;color:#0f6e56;">SQL</span>
+          <span class="tag" style="background:#e1f5ee;color:#0f6e56;">Power BI</span>
+          <span class="tag" style="background:#e1f5ee;color:#0f6e56;">DAX</span>
+          <span class="tag" style="background:#e1f5ee;color:#0f6e56;">Excel</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon" style="background:#eeedfe;">🐍</div>
+        <h4>Programming</h4>
+        <div class="skill-tags">
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">Python</span>
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">Pandas</span>
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">NumPy</span>
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon" style="background:#faece7;">🤖</div>
+        <h4>ML / AI</h4>
+        <div class="skill-tags">
+          <span class="tag" style="background:#faece7;color:#993c1d;">Scikit-learn</span>
+          <span class="tag" style="background:#faece7;color:#993c1d;">XGBoost</span>
+          <span class="tag" style="background:#faece7;color:#993c1d;">TensorFlow</span>
+          <span class="tag" style="background:#faece7;color:#993c1d;">PyTorch</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon" style="background:#e6f1fb;">📡</div>
+        <h4>Advertising</h4>
+        <div class="skill-tags">
+          <span class="tag" style="background:#e6f1fb;color:#185fa5;">Google Ads</span>
+          <span class="tag" style="background:#e6f1fb;color:#185fa5;">DV360</span>
+          <span class="tag" style="background:#e6f1fb;color:#185fa5;">SA360</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon" style="background:#faeeda;">🎯</div>
+        <h4>Domains</h4>
+        <div class="skill-tags">
+          <span class="tag" style="background:#faeeda;color:#854f0b;">A/B Testing</span>
+          <span class="tag" style="background:#faeeda;color:#854f0b;">Segmentation</span>
+          <span class="tag" style="background:#faeeda;color:#854f0b;">MMM</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon" style="background:#eaf3de;">📈</div>
+        <h4>Strategy</h4>
+        <div class="skill-tags">
+          <span class="tag" style="background:#eaf3de;color:#3b6d11;">1P Data Strategy</span>
+          <span class="tag" style="background:#eaf3de;color:#3b6d11;">Campaign Measurement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: #fff;">
+  <div class="section-inner">
+    <p class="section-tag">Career History</p>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Customer Analytics Manager</div>
+            <div class="tl-company">Entain plc (FTSE 100) — City of London</div>
+          </div>
+          <div class="tl-date">Mar 2024 – Nov 2025</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Built Power BI (DAX) dashboards visualising campaign uplift, high-value player activity and customer risk</li>
+          <li>Segmented users using behavioural indicators (frequency, stake, time, product usage) to support personalised retention</li>
+          <li>Identified 5% high-risk players through behavioural SQL analytics enabling early intervention</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Audio Sales Solutions Manager</div>
+            <div class="tl-company">Gaana — Times Internet, Mumbai</div>
+          </div>
+          <div class="tl-date">Sep 2019 – Jul 2022</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Pitched first-party data-driven audio advertising to major advertisers and agencies (HUL, Netflix)</li>
+          <li>Delivered 2–3% CTR uplift through predictive audience targeting and dynamic audio ads</li>
+          <li>Achieved 116% client renewal rate through performance analytics and consultative reviews</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background: var(--teal);"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Senior Manager — Branded Content Sales</div>
+            <div class="tl-company">9X Media, Mumbai</div>
+          </div>
+          <div class="tl-date">Jun 2018 – Sep 2019</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Designed branded content partnerships using first-party viewer analytics and audience segmentation</li>
+          <li>Identified emerging viewer trends to develop new advertising formats driving revenue growth</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background: var(--teal);"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Deputy Manager — Media Marketing</div>
+            <div class="tl-company">HT Media Ltd. (Hindustan Times, Mint), Mumbai</div>
+          </div>
+          <div class="tl-date">Mar 2015 – May 2018</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Improved client media spend efficiency by 10–15% via cross-platform dashboards and KPI-driven advisory</li>
+          <li>Ran A/B tests on creative and targeting approaches, presenting findings as trusted analytics adviser</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background: #9a9a9a;"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Assistant Manager — Branded Content Sales</div>
+            <div class="tl-company">Times of India (Bennett Coleman), Mumbai</div>
+          </div>
+          <div class="tl-date">Jun 2011 – Mar 2015</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Designed audience-driven branded content campaigns using reader engagement data</li>
+          <li>Built data-backed measurement frameworks consistently driving renewal and upsell among top-tier clients</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--surface);">
+  <div class="section-inner">
+    <p class="section-tag">Technical Work</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-tech">
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">Python</span>
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">ML</span>
+          <span class="tag" style="background:#e1f5ee;color:#0f6e56;">Collaborative Filtering</span>
+        </div>
+        <h3>Audience Segmentation &amp; Recommendation System</h3>
+        <p>Analysed music consumption patterns using Logistic Regression, SVM, and Random Forest on the LFM-1b dataset. Built a collaborative filtering recommendation system relevant to personalisation at scale.</p>
+        <a href="https://github.com/Anushree25forpython/Recommendation-System" class="project-link" target="_blank">View on GitHub ↗</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tech">
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">Python</span>
+          <span class="tag" style="background:#faece7;color:#993c1d;">XGBoost</span>
+          <span class="tag" style="background:#faece7;color:#993c1d;">scikit-learn</span>
+        </div>
+        <h3>Churn Prediction Pipeline</h3>
+        <p>End-to-end churn prediction pipeline for Gaana.com comparing Logistic Regression, Random Forest, and XGBoost on precision/recall. Engineered behavioural features: session time, subscription tier, device type, engagement frequency.</p>
+        <a href="https://github.com/anushree25forpython" class="project-link" target="_blank">View on GitHub ↗</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tech">
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">Python</span>
+          <span class="tag" style="background:#faece7;color:#993c1d;">Deep Learning</span>
+          <span class="tag" style="background:#e1f5ee;color:#0f6e56;">CNN</span>
+        </div>
+        <h3>Deep Learning Image Classifier</h3>
+        <p>Customised MLP + CNN block classifier model on the CIFAR-10 dataset. Demonstrates applied deep learning skills in image classification using neural network architectures.</p>
+        <a href="https://github.com/anushree25forpython" class="project-link" target="_blank">View on GitHub ↗</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tech">
+          <span class="tag" style="background:#e1f5ee;color:#0f6e56;">SQL</span>
+          <span class="tag" style="background:#e6f1fb;color:#185fa5;">Power BI</span>
+        </div>
+        <h3>Sports Betting KPIs &amp; User Segmentation</h3>
+        <p>Built advanced SQL queries modelling customer value, retention risk, campaign impact, DAU trends and conversion rates for Entain plc across 10+ countries.</p>
+        <a href="https://github.com/Anushree25forpython/learning-SQL" class="project-link" target="_blank">View on GitHub ↗</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tech">
+          <span class="tag" style="background:#e6f1fb;color:#185fa5;">Statistics</span>
+          <span class="tag" style="background:#eeedfe;color:#534ab7;">Python</span>
+        </div>
+        <h3>Bridge Regression Analysis</h3>
+        <p>Statistical modelling project using bridge regression techniques. Demonstrates applied statistics and regression analysis skills for predictive modelling.</p>
+        <a href="https://github.com/anushree25forpython" class="project-link" target="_blank">View on GitHub ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section style="background: #fff;">
+  <div class="section-inner">
+    <p class="section-tag">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-item">
+        <div class="cert-icon" style="background:#e1f5ee;">✅</div>
+        <div><div class="cert-name">Data Analyst Associate</div><div class="cert-org">DataCamp · 2026</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon" style="background:#e1f5ee;">✅</div>
+        <div><div class="cert-name">SQL Associate</div><div class="cert-org">DataCamp · 2026</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon" style="background:#eeedfe;">📊</div>
+        <div><div class="cert-name">Data Analyst in Power BI</div><div class="cert-org">DataCamp · 2026</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon" style="background:#e6f1fb;">📊</div>
+        <div><div class="cert-name">Introduction to Power BI</div><div class="cert-org">DataCamp</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon" style="background:#e1f5ee;">🗄️</div>
+        <div><div class="cert-name">Intermediate SQL</div><div class="cert-org">DataCamp</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon" style="background:#faeeda;">💡</div>
+        <div><div class="cert-name">Digital Marketing &amp; Data Analytics</div><div class="cert-org">ISB · 2022</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon" style="background:#faece7;">🏢</div>
+        <div><div class="cert-name">Strategy Consulting Experience</div><div class="cert-org">BCG · 2023</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section style="background: var(--surface);">
+  <div class="section-inner">
+    <p class="section-tag">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card" style="border-left: 3px solid var(--accent);">
+        <div class="edu-degree">MSc Data Science &amp; Artificial Intelligence</div>
+        <div class="edu-field">Data Science &amp; AI</div>
+        <div class="edu-uni">Queen Mary University of London</div>
+        <div class="edu-year">2023</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">MBA in Marketing</div>
+        <div class="edu-field">Marketing</div>
+        <div class="edu-uni">HNIMR, University of Pune</div>
+        <div class="edu-year">2010</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">BSc in Chemistry</div>
+        <div class="edu-field">Chemistry</div>
+        <div class="edu-uni">Miranda House, University of Delhi</div>
+        <div class="edu-year">2006</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-title">Let's work <em>together</em></h2>
+      <p class="contact-sub">Open to data analytics, media measurement, and audience strategy roles. Based in India, available globally.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:vishnoi.anushree@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span> vishnoi.anushree@gmail.com
+      </a>
+      <a href="tel:+919769080169" class="contact-link">
+        <span class="contact-link-icon">☎</span> +91 9769080169
+      </a>
+      <a href="https://linkedin.com/in/anushree-vishnoi-96350623" class="contact-link" target="_blank">
+        <span class="contact-link-icon">in</span> LinkedIn Profile
+      </a>
+      <a href="https://github.com/anushree25forpython" class="contact-link" target="_blank">
+        <span class="contact-link-icon">gh</span> GitHub
+      </a>
+      <a href="https://www.datacamp.com/portfolio/vishnoianushree" class="contact-link" target="_blank">
+        <span class="contact-link-icon">dc</span> DataCamp Portfolio
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Anushree Vishnoi · Data-driven media &amp; analytics professional
+</footer>
+
+</body>
+</html>
